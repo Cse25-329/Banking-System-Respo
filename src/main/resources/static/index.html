@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northstar Bank</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { font-size: 24px; }
+        header span { color: #38bdf8; }
+
+        .hero {
+            background: linear-gradient(120deg, #0f172a, #1e40af);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p { color: #cbd5e1; }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .panel {
+            background: white;
+            max-width: 480px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+            color: #64748b;
+        }
+
+        .tabs button.active {
+            color: #1d4ed8;
+            border-bottom: 3px solid #1d4ed8;
+            font-weight: bold;
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 13px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .primary-btn:hover { background: #1e40af; }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .hidden { display: none !important; }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #2563eb;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #1e40af;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        #accountsList {
+            display: grid;
+            gap: 12px;
+        }
+
+        #accountsList .account-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        #accountsList .account-item h4 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        #accountsList .account-item p {
+            margin: 5px 0;
+        }
+
+        .status-message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .transaction-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .transaction-item p {
+            margin: 5px 0;
+        }
+
+        .section-heading {
+            margin: 30px 0 15px;
+            color: #0f172a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 18px 5%; }
+            .hero h2 { font-size: 24px; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .panel { padding: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Northstar <span>Bank</span></h1>
+    <p>Secure Banking</p>
+</header>
+
+<section class="hero">
+    <h2>Banking Made Simple</h2>
+    <p>Welcome to your trusted digital banking experience.</p>
+</section>
+
+<main class="container">
+
+    <!-- LOGIN AND REGISTRATION -->
+    <section id="authPanel" class="panel">
+
+        <div class="tabs">
+            <button id="loginTab" class="active" type="button"
+                    onclick="showForm('login')">
+                Login
+            </button>
+
+            <button id="registerTab" type="button"
+                    onclick="showForm('register')">
+                Register
+            </button>
+        </div>
+
+        <form id="loginForm">
+            <h2>Welcome Back</h2>
+
+            <div class="form-group">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername"
+                       placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <button class="primary-btn" type="submit">Login</button>
+        </form>
+
+        <form id="registerForm" class="hidden">
+            <h2>Create an Account</h2>
+
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName"
+                       placeholder="Enter first name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="surname">Surname</label>
+                <input type="text" id="surname"
+                       placeholder="Enter surname" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="registerUsername">Username</label>
+                <input type="text" id="registerUsername"
+                       placeholder="Create username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword"
+                       placeholder="Create password" required>
+            </div>
+
+            <button class="primary-btn" type="submit">
+                Create Account
+            </button>
+        </form>
+    </section>
+
+    <!-- CUSTOMER DASHBOARD -->
+    <section id="dashboard" class="hidden">
+
+        <div class="dashboard-header">
+            <div>
+                <h2>Welcome, <span id="welcomeName"></span>!</h2>
+                <p>Welcome to your Northstar Bank dashboard.</p>
+            </div>
+
+            <button class="logout-btn" type="button" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <!-- MY ACCOUNTS -->
+            <div class="card">
+                <h3>My Accounts</h3>
+
+                <div id="accountsList">
+                    <p>Your accounts will appear here.</p>
+                </div>
+
+                <button class="primary-btn" type="button"
+                        onclick="showAccountForm()">
+                    + Open New Account
+                </button>
+            </div>
+
+            <!-- OPEN ACCOUNT FORM -->
+            <div class="card hidden" id="openAccountCard">
+                <h3>Open New Account</h3>
+
+                <form id="openAccountForm">
+
+                    <div class="form-group">
+                        <label for="accountType">Account Type</label>
+                        <select id="accountType" required>
+                            <option value="">Select account type</option>
+                            <option value="Savings Account">Savings Account</option>
+                            <option value="Cheque Account">Cheque Account</option>
+                            <option value="Investment Account">Investment Account</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Branch</label>
+                        <input type="text" id="branch"
+                               placeholder="Enter branch" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number</label>
+                        <input type="text" id="accountNumber"
+                               placeholder="Enter unique account number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="openingDeposit">Opening Deposit (BWP)</label>
+                        <input type="number" id="openingDeposit"
+                               min="0.01" step="0.01"
+                               placeholder="Enter opening deposit" required>
+                    </div>
+
+                    <div id="employmentFields" class="hidden">
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="employed"
+                                       style="width:auto;">
+                                I am currently employed
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employerName">Employer Name</label>
+                            <input type="text" id="employerName"
+                                   placeholder="Enter employer name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employerAddress">Employer Address</label>
+                            <input type="text" id="employerAddress"
+                                   placeholder="Enter employer address">
+                        </div>
+                    </div>
+
+                    <p id="investmentHint" class="hidden">
+                        Investment accounts require a minimum opening deposit of BWP 500.
+                    </p>
+
+                    <button class="primary-btn" type="submit">
+                        Open Account
+                    </button>
+
+                    <button class="secondary-btn" type="button"
+                            onclick="hideAccountForm()">
+                        Cancel
+                    </button>
+
+                    <p id="accountMessage" class="status-message"></p>
+                </form>
+            </div>
+
+            <!-- DEPOSIT -->
+            <div class="card">
+                <h3>Deposit Money</h3>
+
+                <form id="depositForm">
+                    <div class="form-group">
+                        <label for="depositAccount">Select Account</label>
+                        <select id="depositAccount" required>
+                            <option value="">Select account</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="depositAmount">Amount (BWP)</label>
+                        <input type="number" id="depositAmount"
+                               min="0.01" step="0.01"
+                               placeholder="Enter amount" required>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Deposit
+                    </button>
+
+                    <p id="depositMessage" class="status-message"></p>
+                </form>
+            </div>
+
+            <!-- WITHDRAWAL -->
+            <div class="card">
+                <h3>Withdraw Money</h3>
+
+                <form id="withdrawForm">
+                    <div class="form-group">
+                        <label for="withdrawAccount">Select Account</label>
+                        <select id="withdrawAccount" required>
+                            <option value="">Select account</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="withdrawAmount">Amount (BWP)</label>
+                        <input type="number" id="withdrawAmount"
+                               min="0.01" step="0.01"
+                               placeholder="Enter amount" required>
+                    </div>
+
+                    <button class="primary-btn" type="submit">
+                        Withdraw
+                    </button>
+
+                    <p id="withdrawMessage" class="status-message"></p>
+                </form>
+            </div>
+
+            <!-- TRANSACTION HISTORY -->
+            <div class="card">
+                <h3>Transaction History</h3>
+
+                <div class="form-group">
+                    <label for="transactionAccount">Select Account</label>
+                    <select id="transactionAccount" required>
+                        <option value="">Select account</option>
+                    </select>
+                </div>
+
+                <button class="primary-btn" type="button"
+                        onclick="loadTransactions()">
+                    View Transactions
+                </button>
+
+                <div id="transactionsList">
+                    <p>Select an account to view its transactions.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Northstar Bank | Banking System Project
+</footer>
+
+<script src="/app.js" defer></script>
+
+</body>
+</html>

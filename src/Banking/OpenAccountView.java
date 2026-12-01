@@ -24,7 +24,7 @@ public class OpenAccountView {
     public void display(Stage stage) {
 
         Label heading = new Label("OPEN A NEW ACCOUNT");
-        heading.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+        heading.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         heading.setTextFill(Color.WHITE);
 
         Label subtitle = new Label("Choose the account that suits you");
@@ -32,11 +32,11 @@ public class OpenAccountView {
 
         VBox header = new VBox(8, heading, subtitle);
         header.setAlignment(Pos.CENTER);
-        header.setPadding(new Insets(25));
+        header.setPadding(new Insets(35));
         header.setStyle("-fx-background-color: #142D4E;");
 
         Label instruction = new Label("Account details");
-        instruction.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+        instruction.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         instruction.setTextFill(Color.web("#142D4E"));
 
         ComboBox<String> accountType = new ComboBox<>();
@@ -47,7 +47,7 @@ public class OpenAccountView {
         );
         accountType.setPromptText("Select account type");
         accountType.setMaxWidth(Double.MAX_VALUE);
-        accountType.setPrefHeight(42);
+        accountType.setPrefHeight(46);
 
         TextField branchField = new TextField();
         branchField.setPromptText("Branch");
@@ -60,7 +60,7 @@ public class OpenAccountView {
 
         for (TextField field : new TextField[]{
                 branchField, accountNumberField, depositField}) {
-            field.setPrefHeight(42);
+            field.setPrefHeight(46);
             field.setStyle(
                 "-fx-background-radius: 6;" +
                 "-fx-border-radius: 6;" +
@@ -77,21 +77,21 @@ public class OpenAccountView {
         depositHint.setManaged(false);
 
         Label employerLabel = new Label("Employment details");
-        employerLabel.setFont(Font.font("Arial", FontWeight.BOLD, 15));
+        employerLabel.setFont(Font.font("Arial", FontWeight.BOLD, 16));
 
         CheckBox employedCheckBox =
             new CheckBox("I am currently employed");
 
         TextField employerNameField = new TextField();
         employerNameField.setPromptText("Employer name");
-        employerNameField.setPrefHeight(42);
+        employerNameField.setPrefHeight(46);
 
         TextField employerAddressField = new TextField();
         employerAddressField.setPromptText("Employer address");
-        employerAddressField.setPrefHeight(42);
+        employerAddressField.setPrefHeight(46);
 
         VBox employmentFields = new VBox(
-            10,
+            12,
             employerLabel,
             employedCheckBox,
             employerNameField,
@@ -121,7 +121,7 @@ public class OpenAccountView {
 
         Button openButton = new Button("OPEN ACCOUNT");
         openButton.setMaxWidth(Double.MAX_VALUE);
-        openButton.setPrefHeight(45);
+        openButton.setPrefHeight(48);
         openButton.setStyle(
             "-fx-background-color: #142D4E;" +
             "-fx-text-fill: white;" +
@@ -134,7 +134,8 @@ public class OpenAccountView {
         backButton.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #142D4E;" +
-            "-fx-underline: true;"
+            "-fx-underline: true;" +
+            "-fx-cursor: hand;"
         );
 
         openButton.setOnAction(event -> {
@@ -253,7 +254,7 @@ public class OpenAccountView {
         });
 
         VBox form = new VBox(
-            13,
+            15,
             instruction,
             accountType,
             branchField,
@@ -267,16 +268,31 @@ public class OpenAccountView {
         );
 
         form.setAlignment(Pos.CENTER);
-        form.setPadding(new Insets(25));
-        form.setMaxWidth(420);
+        form.setPadding(new Insets(30));
+        form.setMaxWidth(480);
 
-        VBox layout = new VBox(header, form);
+        VBox formWrapper = new VBox(form);
+        formWrapper.setAlignment(Pos.TOP_CENTER);
+
+        VBox layout = new VBox(header, formWrapper);
         layout.setAlignment(Pos.TOP_CENTER);
         layout.setStyle("-fx-background-color: #F4F6F9;");
 
-        stage.setScene(new Scene(layout, 550, 720));
+        ScrollPane scrollPane = new ScrollPane(layout);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setStyle(
+            "-fx-background: #F4F6F9;" +
+            "-fx-background-color: #F4F6F9;"
+        );
+
+        Scene scene = new Scene(scrollPane, 1000, 700);
+
+        stage.setScene(scene);
         stage.setTitle("Banking System | Open Account");
-        stage.setResizable(false);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
+        stage.setResizable(true);
+        stage.setMaximized(true);
         stage.show();
     }
 }

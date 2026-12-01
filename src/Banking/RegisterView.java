@@ -18,7 +18,7 @@ public class RegisterView {
     public void start(Stage stage) {
 
         Label brand = new Label("BANKING SYSTEM");
-        brand.setFont(Font.font("Arial", FontWeight.BOLD, 25));
+        brand.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         brand.setTextFill(Color.WHITE);
 
         Label subtitle = new Label("CUSTOMER REGISTRATION");
@@ -26,11 +26,11 @@ public class RegisterView {
 
         VBox header = new VBox(8, brand, subtitle);
         header.setAlignment(Pos.CENTER);
-        header.setPadding(new Insets(28));
+        header.setPadding(new Insets(35));
         header.setStyle("-fx-background-color: #142D4E;");
 
         Label heading = new Label("Create your account");
-        heading.setFont(Font.font("Arial", FontWeight.BOLD, 21));
+        heading.setFont(Font.font("Arial", FontWeight.BOLD, 25));
         heading.setTextFill(Color.web("#142D4E"));
 
         Label instruction = new Label(
@@ -61,7 +61,8 @@ public class RegisterView {
         for (TextField field : new TextField[]{
                 firstnameField, surnameField, usernameField,
                 passwordField, confirmPasswordField}) {
-            field.setPrefHeight(42);
+
+            field.setPrefHeight(45);
             field.setStyle(
                 "-fx-background-radius: 6;" +
                 "-fx-border-radius: 6;" +
@@ -69,11 +70,11 @@ public class RegisterView {
             );
         }
 
-        genderField.setPrefHeight(42);
+        genderField.setPrefHeight(45);
 
         Button registerButton = new Button("CREATE ACCOUNT");
         registerButton.setMaxWidth(Double.MAX_VALUE);
-        registerButton.setPrefHeight(45);
+        registerButton.setPrefHeight(48);
         registerButton.setStyle(
             "-fx-background-color: #142D4E;" +
             "-fx-text-fill: white;" +
@@ -86,7 +87,8 @@ public class RegisterView {
         backButton.setStyle(
             "-fx-background-color: transparent;" +
             "-fx-text-fill: #142D4E;" +
-            "-fx-underline: true;"
+            "-fx-underline: true;" +
+            "-fx-cursor: hand;"
         );
 
         Label messageLabel = new Label();
@@ -104,6 +106,7 @@ public class RegisterView {
             if (firstname.isEmpty() || surname.isEmpty()
                     || gender == null || username.isEmpty()
                     || password.isEmpty() || confirmPassword.isEmpty()) {
+
                 messageLabel.setText("Please complete all fields.");
                 messageLabel.setTextFill(Color.RED);
                 return;
@@ -124,6 +127,7 @@ public class RegisterView {
             }
 
             try {
+
                 Customer customer = new Customer(
                     firstname, surname, gender, username, password
                 );
@@ -132,6 +136,7 @@ public class RegisterView {
                     customerDAO.registerCustomer(customer, password);
 
                 if (registered) {
+
                     messageLabel.setText(
                         "Registration successful! You can now log in."
                     );
@@ -145,6 +150,7 @@ public class RegisterView {
                     confirmPasswordField.clear();
 
                 } else {
+
                     messageLabel.setText(
                         "Registration failed. Username may already exist."
                     );
@@ -152,10 +158,12 @@ public class RegisterView {
                 }
 
             } catch (Exception e) {
+
                 messageLabel.setText(
                     "Registration could not be completed. Please try again."
                 );
                 messageLabel.setTextFill(Color.RED);
+                e.printStackTrace();
             }
         });
 
@@ -164,7 +172,7 @@ public class RegisterView {
         });
 
         VBox form = new VBox(
-            12,
+            13,
             heading,
             instruction,
             firstnameField,
@@ -180,17 +188,27 @@ public class RegisterView {
 
         form.setAlignment(Pos.CENTER);
         form.setPadding(new Insets(30));
-        form.setMaxWidth(390);
+        form.setMaxWidth(430);
 
         VBox mainLayout = new VBox(header, form);
         mainLayout.setAlignment(Pos.TOP_CENTER);
         mainLayout.setStyle("-fx-background-color: #F4F6F9;");
 
-        Scene scene = new Scene(mainLayout, 500, 680);
+        ScrollPane scrollPane = new ScrollPane(mainLayout);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setStyle(
+            "-fx-background: #F4F6F9;" +
+            "-fx-background-color: #F4F6F9;"
+        );
+
+        Scene scene = new Scene(scrollPane, 1000, 700);
 
         stage.setTitle("Banking System | Registration");
         stage.setScene(scene);
-        stage.setResizable(false);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
+        stage.setResizable(true);
+        stage.setMaximized(true);
         stage.show();
     }
 }

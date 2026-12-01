@@ -33,7 +33,7 @@ public class AccountView {
     public void displayAccounts(Stage stage) {
 
         Label heading = new Label("MY BANKING");
-        heading.setFont(Font.font("Arial", FontWeight.BOLD, 25));
+        heading.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         heading.setTextFill(Color.WHITE);
 
         Label subtitle = new Label("Your finances, all in one place");
@@ -41,18 +41,19 @@ public class AccountView {
 
         VBox header = new VBox(8, heading, subtitle);
         header.setAlignment(Pos.CENTER_LEFT);
-        header.setPadding(new Insets(25));
+        header.setPadding(new Insets(30, 45, 30, 45));
         header.setStyle("-fx-background-color: #142D4E;");
 
         Label welcome = new Label("Account Dashboard");
-        welcome.setFont(Font.font("Arial", FontWeight.BOLD, 21));
+        welcome.setFont(Font.font("Arial", FontWeight.BOLD, 25));
         welcome.setTextFill(Color.web("#142D4E"));
 
         Label selectorLabel = new Label("Choose your account");
+        selectorLabel.setFont(Font.font("Arial", FontWeight.BOLD, 14));
 
         accountSelector = new ComboBox<>();
         accountSelector.setMaxWidth(Double.MAX_VALUE);
-        accountSelector.setPrefHeight(40);
+        accountSelector.setPrefHeight(45);
 
         accountSelector.setCellFactory(list -> new ListCell<>() {
             @Override
@@ -75,19 +76,24 @@ public class AccountView {
         });
 
         accountType = new Label();
+        accountType.setTextFill(Color.WHITE);
+
         accountNumber = new Label();
+        accountNumber.setTextFill(Color.WHITE);
 
         balanceLabel = new Label();
-        balanceLabel.setFont(Font.font("Arial", FontWeight.BOLD, 26));
+        balanceLabel.setFont(Font.font("Arial", FontWeight.BOLD, 34));
         balanceLabel.setTextFill(Color.WHITE);
 
         Label balanceHeading = new Label("AVAILABLE BALANCE");
+        balanceHeading.setFont(Font.font("Arial", FontWeight.BOLD, 13));
         balanceHeading.setTextFill(Color.web("#DCE6F1"));
 
         VBox balanceCard = new VBox(
-            12, balanceHeading, balanceLabel, accountType, accountNumber
+            15, balanceHeading, balanceLabel, accountType, accountNumber
         );
-        balanceCard.setPadding(new Insets(25));
+        balanceCard.setPadding(new Insets(35));
+        balanceCard.setMaxWidth(Double.MAX_VALUE);
         balanceCard.setStyle(
             "-fx-background-color: #142D4E;" +
             "-fx-background-radius: 12;"
@@ -142,10 +148,12 @@ public class AccountView {
                     controller.deposit(account, amount);
                     updateAccountDetails();
                     messageLabel.setText("Deposit successful.");
+                    messageLabel.setTextFill(Color.GREEN);
                 } catch (Exception e) {
                     messageLabel.setText(
                         "Deposit failed: " + e.getMessage()
                     );
+                    messageLabel.setTextFill(Color.RED);
                 }
             });
         });
@@ -165,10 +173,12 @@ public class AccountView {
                     controller.withdraw(account, amount);
                     updateAccountDetails();
                     messageLabel.setText("Withdrawal successful.");
+                    messageLabel.setTextFill(Color.GREEN);
                 } catch (Exception e) {
                     messageLabel.setText(
                         "Withdrawal failed: " + e.getMessage()
                     );
+                    messageLabel.setTextFill(Color.RED);
                 }
             });
         });
@@ -176,6 +186,7 @@ public class AccountView {
         refreshButton.setOnAction(event -> {
             refreshAccounts();
             messageLabel.setText("Accounts refreshed.");
+            messageLabel.setTextFill(Color.GREEN);
         });
 
         transactionsButton.setOnAction(event -> {
@@ -211,6 +222,7 @@ public class AccountView {
                 messageLabel.setText(
                     "Could not load transaction history."
                 );
+                messageLabel.setTextFill(Color.RED);
             }
         });
 
@@ -219,7 +231,7 @@ public class AccountView {
         });
 
         HBox transactionButtons = new HBox(
-            10, depositButton, withdrawButton
+            15, depositButton, withdrawButton
         );
         transactionButtons.setAlignment(Pos.CENTER);
         depositButton.setMaxWidth(Double.MAX_VALUE);
@@ -228,7 +240,7 @@ public class AccountView {
         HBox.setHgrow(withdrawButton, Priority.ALWAYS);
 
         VBox actions = new VBox(
-            12,
+            15,
             openAccountButton,
             transactionButtons,
             refreshButton,
@@ -241,7 +253,7 @@ public class AccountView {
         transactionsButton.setMaxWidth(Double.MAX_VALUE);
 
         VBox content = new VBox(
-            18,
+            20,
             welcome,
             selectorLabel,
             accountSelector,
@@ -252,17 +264,32 @@ public class AccountView {
         );
 
         content.setAlignment(Pos.CENTER_LEFT);
-        content.setPadding(new Insets(25));
-        content.setMaxWidth(520);
+        content.setPadding(new Insets(35));
+        content.setMaxWidth(650);
 
-        VBox layout = new VBox(header, content);
+        VBox contentWrapper = new VBox(content);
+        contentWrapper.setAlignment(Pos.TOP_CENTER);
+        contentWrapper.setFillWidth(true);
+        VBox.setVgrow(contentWrapper, Priority.ALWAYS);
+
+        VBox layout = new VBox(header, contentWrapper);
         layout.setStyle("-fx-background-color: #F4F6F9;");
 
-        Scene scene = new Scene(layout, 600, 750);
+        ScrollPane scrollPane = new ScrollPane(layout);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setStyle(
+            "-fx-background: #F4F6F9;" +
+            "-fx-background-color: #F4F6F9;"
+        );
+
+        Scene scene = new Scene(scrollPane, 1100, 750);
 
         stage.setScene(scene);
         stage.setTitle("Banking System | Dashboard");
-        stage.setResizable(false);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
+        stage.setResizable(true);
+        stage.setMaximized(true);
         stage.show();
 
         refreshAccounts();
@@ -307,7 +334,10 @@ public class AccountView {
     private boolean checkSelectedAccount() {
 
         if (account == null) {
-            messageLabel.setText("Please open or select an account first.");
+            messageLabel.setText(
+                "Please open or select an account first."
+            );
+            messageLabel.setTextFill(Color.RED);
             return false;
         }
 
@@ -319,7 +349,7 @@ public class AccountView {
     }
 
     private void stylePrimaryButton(Button button) {
-        button.setPrefHeight(45);
+        button.setPrefHeight(48);
         button.setStyle(
             "-fx-background-color: #142D4E;" +
             "-fx-text-fill: white;" +
@@ -330,7 +360,7 @@ public class AccountView {
     }
 
     private void styleActionButton(Button button) {
-        button.setPrefHeight(43);
+        button.setPrefHeight(46);
         button.setStyle(
             "-fx-background-color: white;" +
             "-fx-text-fill: #142D4E;" +
@@ -343,7 +373,7 @@ public class AccountView {
     }
 
     private void styleLogoutButton(Button button) {
-        button.setPrefHeight(40);
+        button.setPrefHeight(43);
         button.setStyle(
             "-fx-background-color: #FCE8E8;" +
             "-fx-text-fill: #B42318;" +

@@ -80,6 +80,11 @@ public abstract class Account {
         return balance;
     }
 
+    // Getter for web application and database integration
+    public double getBalance() {
+        return balance;
+    }
+
     public abstract double calculateInterest();
 
     protected void addToBalance(double amount) {

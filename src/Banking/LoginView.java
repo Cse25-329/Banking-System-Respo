@@ -24,7 +24,7 @@ public class LoginView extends Application {
         customerDAO = new CustomerDAO();
 
         Label heading = new Label("BANKING SYSTEM");
-        heading.setFont(Font.font("Arial", FontWeight.BOLD, 27));
+        heading.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         heading.setTextFill(Color.WHITE);
 
         Label subtitle = new Label("SECURE CUSTOMER LOGIN");
@@ -32,11 +32,11 @@ public class LoginView extends Application {
 
         VBox header = new VBox(8, heading, subtitle);
         header.setAlignment(Pos.CENTER);
-        header.setPadding(new Insets(35));
+        header.setPadding(new Insets(45));
         header.setStyle("-fx-background-color: #142D4E;");
 
         Label welcome = new Label("Welcome Back");
-        welcome.setFont(Font.font("Arial", FontWeight.BOLD, 22));
+        welcome.setFont(Font.font("Arial", FontWeight.BOLD, 25));
         welcome.setTextFill(Color.web("#142D4E"));
 
         Label instruction = new Label(
@@ -45,18 +45,18 @@ public class LoginView extends Application {
         instruction.setTextFill(Color.GRAY);
 
         Label usernameLabel = new Label("Username");
-        usernameLabel.setFont(Font.font("Arial", FontWeight.BOLD, 13));
+        usernameLabel.setFont(Font.font("Arial", FontWeight.BOLD, 14));
 
         TextField usernameField = new TextField();
         usernameField.setPromptText("Enter your username");
-        usernameField.setPrefHeight(43);
+        usernameField.setPrefHeight(48);
 
         Label passwordLabel = new Label("Password");
-        passwordLabel.setFont(Font.font("Arial", FontWeight.BOLD, 13));
+        passwordLabel.setFont(Font.font("Arial", FontWeight.BOLD, 14));
 
         PasswordField passwordField = new PasswordField();
         passwordField.setPromptText("Enter your password");
-        passwordField.setPrefHeight(43);
+        passwordField.setPrefHeight(48);
 
         for (TextField field :
                 new TextField[]{usernameField, passwordField}) {
@@ -69,7 +69,7 @@ public class LoginView extends Application {
 
         Button loginButton = new Button("SIGN IN");
         loginButton.setMaxWidth(Double.MAX_VALUE);
-        loginButton.setPrefHeight(45);
+        loginButton.setPrefHeight(48);
         loginButton.setStyle(
             "-fx-background-color: #142D4E;" +
             "-fx-text-fill: white;" +
@@ -160,6 +160,7 @@ public class LoginView extends Application {
                     "Unable to log in. Please try again."
                 );
                 messageLabel.setTextFill(Color.RED);
+                e.printStackTrace();
             }
         });
 
@@ -168,7 +169,7 @@ public class LoginView extends Application {
         });
 
         VBox form = new VBox(
-            12,
+            14,
             welcome,
             instruction,
             usernameLabel,
@@ -182,18 +183,21 @@ public class LoginView extends Application {
         );
 
         form.setAlignment(Pos.CENTER);
-        form.setPadding(new Insets(30));
-        form.setMaxWidth(380);
+        form.setPadding(new Insets(35));
+        form.setMaxWidth(420);
 
         VBox layout = new VBox(header, form);
         layout.setAlignment(Pos.TOP_CENTER);
         layout.setStyle("-fx-background-color: #F4F6F9;");
 
-        Scene scene = new Scene(layout, 500, 600);
+        Scene scene = new Scene(layout, 1000, 700);
 
         stage.setTitle("Banking System | Customer Login");
         stage.setScene(scene);
-        stage.setResizable(false);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
+        stage.setResizable(true);
+        stage.setMaximized(true);
         stage.show();
     }
 
