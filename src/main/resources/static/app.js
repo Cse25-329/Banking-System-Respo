@@ -267,6 +267,7 @@ async function loadAccounts() {
         if (accounts.length === 0) {
             accountContainer.innerHTML =
                 "<p>You have no accounts yet. Open your first account below.</p>";
+
             document.getElementById("transactionsList").innerHTML =
                 "<p>Open an account to view transactions.</p>";
             return;
@@ -294,6 +295,9 @@ async function loadAccounts() {
             card.append(heading, number, branch, balance);
             accountContainer.appendChild(card);
         });
+
+        // Load history for the currently selected account
+        await loadTransactions();
 
     } catch (error) {
         accountContainer.innerHTML =
@@ -340,6 +344,7 @@ document.getElementById("depositForm").addEventListener("submit", async function
         if (success) {
             this.reset();
             await loadAccounts();
+            await loadTransactions();
         }
     } catch (error) {
         showMessage("depositMessage", error.message || "Deposit failed.");
@@ -384,22 +389,33 @@ document.getElementById("withdrawForm").addEventListener("submit", async functio
         if (success) {
             this.reset();
             await loadAccounts();
+            await loadTransactions();
         }
     } catch (error) {
         showMessage("withdrawMessage", error.message || "Withdrawal failed.");
     }
 });
 
+// Automatically load transaction history when an account is selected
+document.getElementById("transactionAccount").addEventListener(
+    "change",
+    loadTransactions
+);
+
 // Load transaction history
 async function loadTransactions() {
     const customerId = localStorage.getItem("customerId");
-    const accountNumber = document.getElementById("transactionAccount").value;
+    const accountSelect = document.getElementById("transactionAccount");
     const container = document.getElementById("transactionsList");
 
     if (!customerId) {
         container.textContent = "Please log in again.";
         return;
     }
+
+    if (!accountSelect || !container) return;
+
+    const accountNumber = accountSelect.value;
 
     if (!accountNumber) {
         container.textContent = "Please select an account.";
@@ -413,7 +429,7 @@ async function loadTransactions() {
             `/api/transactions/${customerId}/${encodeURIComponent(accountNumber)}`
         );
 
-        if (transactions.length === 0) {
+        if (!Array.isArray(transactions) || transactions.length === 0) {
             container.innerHTML = "<p>No transactions found for this account.</p>";
             return;
         }
@@ -425,7 +441,7 @@ async function loadTransactions() {
             card.className = "account-item";
 
             const heading = document.createElement("h4");
-            heading.textContent = transaction.transactionType;
+            heading.textContent = transaction.transactionType || "Transaction";
 
             const amount = document.createElement("p");
             amount.textContent =
@@ -433,6 +449,7 @@ async function loadTransactions() {
 
             const date = document.createElement("p");
             const parsedDate = new Date(transaction.transactionDate);
+
             date.textContent = "Date: " +
                 (Number.isNaN(parsedDate.getTime())
                     ? transaction.transactionDate
@@ -444,7 +461,7 @@ async function loadTransactions() {
 
     } catch (error) {
         container.innerHTML = "<p>Unable to load transaction history.</p>";
-        console.error(error);
+        console.error("Transaction history error:", error);
     }
 }
 

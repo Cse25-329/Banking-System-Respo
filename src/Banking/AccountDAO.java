@@ -223,7 +223,6 @@ public class AccountDAO {
         return -1;
     }
 
-    // Update balance and record transaction for the web application
     public boolean updateBalanceAndRecordTransaction(
             int customerId,
             String accountNumber,
@@ -364,7 +363,6 @@ public class AccountDAO {
         );
     }
 
-    // Load one account belonging to a customer
     public Account loadAccount(int customerId, String accountNumber) {
 
         String sql = """
@@ -426,7 +424,6 @@ public class AccountDAO {
         return null;
     }
 
-    // Load all accounts belonging to a customer
     public List<Account> loadCustomerAccounts(int customerId) {
 
         List<Account> accounts = new ArrayList<>();
@@ -504,22 +501,24 @@ public class AccountDAO {
                 try (ResultSet result = statement.executeQuery()) {
 
                     while (result.next()) {
-                        Timestamp timestamp =
-                            result.getTimestamp("transaction_date");
+                        String transactionDate =
+                            result.getString("transaction_date");
 
-                        if (timestamp == null) continue;
+                        if (transactionDate == null) continue;
+
+                        long timestamp = Long.parseLong(transactionDate);
 
                         transactions.add(new Transaction(
                             result.getString("transaction_id"),
                             result.getString("transaction_type"),
                             result.getDouble("amount"),
-                            new java.util.Date(timestamp.getTime())
+                            new java.util.Date(timestamp)
                         ));
                     }
                 }
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NumberFormatException e) {
             System.out.println("Transaction history failed: "
                     + e.getMessage());
         }
